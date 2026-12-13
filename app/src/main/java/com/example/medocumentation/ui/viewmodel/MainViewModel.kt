@@ -82,8 +82,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(snackbarMessage = msg) }
     }
 
-    // --- LOGOWANIE I REJESTRACJA ---
-
+    // Logowanie i rejestracja
     fun login(email: String, password: String) {
         if (email.isBlank() || password.isBlank()) {
             showMessage("Wpisz adres e-mail i hasło.")
@@ -151,8 +150,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // --- ODŚWIEŻANIE DANYCH DLA ROLI ---
-
+    // Odświeżanie danych dla bieżącej roli
     private suspend fun refreshForCurrentUser() {
         val user = _uiState.value.currentUser ?: return
         val usersMap = repository.getUsersMap()
@@ -214,8 +212,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // --- DOKUMENTY I E-RECEPTY ---
-
+    // Dokumenty i e-Recepty
     fun addTextDocument(title: String, docType: String, content: String, password: String) {
         val user = _uiState.value.currentUser ?: return
         runAction("Dokument zaszyfrowany i zapisany w sejfie.") {
@@ -308,8 +305,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // --- WIZYTY I RECEPCJA ---
-
+    // Wizyty i recepcja
     fun requestAppointment(doctorId: String, dateTime: Long, notes: String) {
         val user = _uiState.value.currentUser ?: return
         runAction("Wysłano prośbę o wizytę do recepcji.") {
@@ -361,8 +357,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // --- ADMINISTRATOR ---
-
+    // Panel administratora
     fun addStaffByAdmin(isDoctor: Boolean, name: String, email: String, password: String, pwz: String) {
         val admin = _uiState.value.currentUser ?: return
         val msg = if (isDoctor) "Dodano konto lekarza." else "Dodano konto recepcjonisty."
@@ -390,8 +385,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // --- USTAWIENIA (DATASTORE) ---
-
+    // Ustawienia (DataStore)
     fun setDarkMode(enabled: Boolean) {
         viewModelScope.launch { settingsStore.setDarkMode(enabled) }
     }
